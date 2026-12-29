@@ -15,7 +15,10 @@ export async function handle(request: Request, run: () => Promise<Response>) {
   try {
     if (request.method !== "GET") {
       const origin = request.headers.get("origin");
-      if ((origin && origin !== new URL(request.url).origin) ||
+      const url = new URL(request.url);
+      // Next can reconstruct the URL using its internal listening address.
+      const expected = url.protocol + "//" + (request.headers.get("host") ?? url.host);
+      if ((origin && origin !== expected) ||
           request.headers.get("sec-fetch-site") === "cross-site") {
         throw new ApiError(403, "forbidden", "Use the same site for this request.");
       }

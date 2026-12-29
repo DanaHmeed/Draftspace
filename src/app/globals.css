@@ -46,3 +46,76 @@
     @apply outline-2 outline-offset-4 outline-ring;
   }
 }
+
+@theme inline {
+  --color-accent: var(--accent);
+}
+:root {
+  --accent: #d5d4ff;
+  --art: #eaeaff;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+form label {
+  @apply text-sm font-medium;
+}
+.field {
+  @apply h-12 w-full rounded-lg border border-input/50 bg-card px-4 text-base;
+}
+input[type="search"].field {
+  padding-left: 2.75rem;
+}
+input[name="password"].field {
+  padding-right: 3rem;
+}
+[role="alert"] {
+  @apply my-3 text-sm text-destructive;
+}
+.art {
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(var(--accent) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--art);
+}
+.sheet {
+  position: relative;
+  width: min(28vw, 390px);
+  padding: 14% 13%;
+  background: var(--card);
+  border-radius: var(--radius);
+  transform: rotate(-6deg);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.art:before {
+  content: "";
+  position: absolute;
+  width: min(28vw, 390px);
+  height: 410px;
+  border-radius: var(--radius);
+  transform: rotate(9deg);
+  background: var(--primary);
+}
+.sheet i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sheet i:first-child {
+  background: var(--primary);
+}
+.lines {
+  margin-top: 65px;
+  height: 85px;
+  background: repeating-linear-gradient(
+    var(--border) 0 7px,
+    transparent 7px 24px
+  );
+}
+@media (min-width: 1024px) {
+  .sheet {
+    padding: 48px 40px;
+  }
+}

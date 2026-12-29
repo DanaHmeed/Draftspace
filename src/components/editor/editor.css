@@ -1,0 +1,89 @@
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding: 0.25rem 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+}
+.tools button:hover {
+  background: var(--background);
+}
+.tools button[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--art);
+}
+.tools button:disabled {
+  opacity: 0.35;
+}
+.tools svg {
+  width: 18px;
+}
+.tools select {
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  margin-inline: 0.5rem;
+}
+.paper {
+  max-width: 760px;
+  margin: clamp(0px, 3vw, 36px) auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px #00000006;
+}
+.paper .tiptap {
+  min-height: max(75vh, 800px);
+  padding: clamp(24px, 7vw, 84px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.tiptap :is(h1, h2, h3) {
+  font-weight: 650;
+  line-height: 1.2;
+  margin-block: 1em 0.5em;
+  letter-spacing: -0.025em;
+}
+.tiptap h1 {
+  font-size: 2rem;
+}
+.tiptap h2 {
+  font-size: 1.5rem;
+}
+.tiptap h3 {
+  font-size: 1.25rem;
+}
+.tiptap p {
+  margin-bottom: 0.75rem;
+}
+.tiptap ul {
+  list-style: disc;
+}
+.tiptap ol {
+  list-style: decimal;
+}
+.tiptap :is(ul, ol) {
+  padding-left: 1.6rem;
+  margin-bottom: 1rem;
+}
+.tiptap li p {
+  margin: 0;
+}
+.tiptap > :first-child {
+  margin-top: 0;
+}
+.tiptap > p:only-child:has(> br:only-child):before {
+  content: "Start writing…";
+  color: var(--input);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
