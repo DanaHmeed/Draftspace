@@ -85,6 +85,8 @@ local draft, offer copying and require confirmation before reloading. This
 prevents silent overwrites without implementing live synchronization.
 
 Read one UTF-8 .txt file in the browser, up to 256 KiB (262,144 bytes).
+Cap imports at 10,000 lines to bound the number of editor paragraphs and
+the size of the serialized request even for files dominated by newlines.
 Reject empty or invalid input. Normalize line endings, preserve blank lines
 and create paragraph text nodes, treating markup as literal text. Derive a
 valid title from the filename and reuse POST /api/documents. No file bucket
