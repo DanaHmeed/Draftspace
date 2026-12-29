@@ -1,5 +1,11 @@
 # AI workflow log
 
+ChatGPT helped interpret the brief. Codex implemented and tested the
+application in the repository. The assessment timebox shaped the decision
+to deliver asynchronous editing and defer live synchronization. Two useful
+checks on AI-generated work were direct database permission tests and a
+two-browser test that exposed a stale document list.
+
 ## Phase 1 · Planning
 
 ChatGPT summarized the brief and proposed a stack. Codex compared the supplied
@@ -78,3 +84,11 @@ A mobile Chrome test simulated a dropped request, successful retry and conflict,
 then compared the downloaded file with the unsaved draft. A separate live
 check verified login, document access and logout. Production still lacked the
 import control at the time of that check.
+
+## Phase 8 · Review materials
+
+After the release merged, a second live Chrome check confirmed that Import
+was visible. Codex captured the working application locally against hosted
+Supabase, masked the writer address and assembled the walkthrough with
+FFmpeg. Microsoft Zira provides synthetic narration. The recording uses
+screen captures from two sessions. It does not represent the applicant's voice.

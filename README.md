@@ -3,16 +3,9 @@
 Draftspace is a shared writing workspace for the Ajaia assessment. An owner can start a draft, format it and invite another writer to edit it. Both writers
 can reopen the saved document from their own dashboards.
 
-## First release
+[Open Draftspace](https://draftspace-three.vercel.app) · [Reviewer guide](SUBMISSION.md) · [Walkthrough transcript](docs/WALKTHROUGH.md)
 
-The core flow covers sign-in, document creation and renaming, rich text,
-explicit saving, reopening, sharing, revocation and plain-text import.
-The release also needs a working deployment, automated tests and reviewer
-instructions. Autosave, search and undo/redo follow the core flow as time allows.
-
-Live coediting, comments, version history and PDF or DOCX export are out of scope.
-
-## Development status
+## Try the editor
 
 Sign in with a reviewer account, create a document and click its title to
 rename it. Format text with the toolbar and watch the save status. Changes
@@ -39,17 +32,18 @@ Edits appear on reload. Simultaneous live editing is outside this release.
 
 ### Run locally
 
-Use Node.js 22 and npm. From the repository root run
+Use Node.js 22 and npm. From the repository root, copy `.env.example` to
+`.env` and set `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for a Supabase project you control.
+Keep server secrets out of public variables. Install the dependencies first.
 
 ```sh
 npm ci
-npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Configure Supabase first.
-Copy `.env.example` to `.env`, fill in the project URL and publishable key,
-and restart the server. Never
-put a secret key in a public variable.
+For a new project, complete the database setup below. If the database and
+accounts already exist, run `npm run dev` and open
+[localhost:3000](http://localhost:3000).
 
 ### Database and reviewer setup
 
@@ -69,7 +63,12 @@ node --env-file=.env scripts/setup.mjs migrate
 node --env-file=.env scripts/setup.mjs seed
 ```
 
-For an existing Phase 3 database, run the migration command with
+If Node reports a self-signed certificate in the chain, download the
+project's trusted root certificate from Supabase Database Settings and
+set `NODE_EXTRA_CA_CERTS` to its absolute path before running the command.
+Keep TLS verification enabled.
+
+For a database with only the initial documents migration, run the migration command with
 `--sharing-only`. Alternatively, run missing SQL files in filename order in
 the Supabase SQL editor. Use only one migration method.
 The seed script generates two email/password pairs in
@@ -85,6 +84,9 @@ GET `/api/documents` lists accessible metadata. POST an empty object to
 create a draft. GET `/api/documents/:id` retrieves content. PATCH the same
 URL with the current revision and a title or content. A stale save returns
 409. Keep local edits and reload only after the user confirms.
+
+After provisioning, run `npm run dev`, open [localhost:3000](http://localhost:3000)
+and sign in with a generated account.
 
 ### Checks and deployment
 

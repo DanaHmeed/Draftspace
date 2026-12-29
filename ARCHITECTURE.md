@@ -1,7 +1,9 @@
 # Architecture decisions
 
-This is the planned design. Implementation and verification are tracked in
-[the checklist](docs/PLAN.md).
+Draftspace prioritizes a complete handoff between two writers. A single
+Next.js deployment handles the interface and API. Supabase stores sessions,
+documents and access grants. This keeps the main consistency problem small
+enough to solve with a conditional database update.
 
 ## One application
 
@@ -64,7 +66,7 @@ Reject self-sharing and expose no public account directory.
 | POST /api/documents/:id/shares | Grant access by email, treating a repeat grant as success |
 | DELETE /api/documents/:id/shares/:userId | Remove the recipient’s access |
 
-Phase 3 supports paragraphs, headings, hard breaks, bold, italic, underline
+The editor supports paragraphs, headings, hard breaks, bold, italic, underline
 and single-level lists. Configure the editor to produce only those nodes.
 The sharing routes verify ownership before calling database functions.
 Only the owner can resolve a verified account by exact email or list existing
@@ -79,10 +81,11 @@ edits. Keep user-specific responses private and uncached.
 
 ## Editing and import
 
-Provide explicit Save. If time allows, debounce autosave by 800 ms. Serialize
-saves and keep newer edits dirty until acknowledged. On conflict preserve the
-local draft, offer copying and require confirmation before reloading. This
-prevents silent overwrites without implementing live synchronization.
+The editor offers manual Save and waits 800 ms after an edit before autosaving.
+Only one save runs at a time. The editor tracks edits made during the request
+and schedules another save if needed. A stale revision blocks further writes
+and offers a plain-text download. This avoids overwriting another writer's
+changes, but the recovery file loses formatting and merging is manual.
 
 Read one UTF-8 .txt file in the browser, up to 256 KiB (262,144 bytes).
 Cap imports at 10,000 lines to bound the number of editor paragraphs and
