@@ -15,11 +15,11 @@
   padding: 10px 3vw;
   gap: 20px;
 }
-.desk-head button {
+.desk-head > button {
   color: var(--ink);
   background: var(--ochre);
 }
-.desk-head button:disabled {
+.desk-head > button:disabled {
   opacity: 1;
   background: transparent;
   border: 1px solid #9cb0a8;

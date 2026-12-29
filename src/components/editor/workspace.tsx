@@ -8,6 +8,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { request, message } from "@/lib/request";
 import { Button } from "@/components/ui/button";
 import { Toolbar } from "./toolbar";
+import { ShareDialog } from "@/components/sharing/share-dialog";
 import "./editor.css";
 
 export type Draft = {
@@ -126,7 +127,11 @@ export function Workspace({ doc }: { doc: Draft }) {
   return (
     <main
       onKeyDown={(e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        if (
+          !(e.target as HTMLElement).closest("dialog") &&
+          (e.ctrlKey || e.metaKey) &&
+          e.key.toLowerCase() === "s"
+        ) {
           e.preventDefault();
           void save();
         }
@@ -175,6 +180,7 @@ export function Workspace({ doc }: { doc: Draft }) {
           >
             {error ? "Retry" : "Save"}
           </Button>
+          {doc.isOwner && <ShareDialog id={doc.id} title={title} />}
         </div>
         {editor && <Toolbar editor={editor} />}
         {error && (
