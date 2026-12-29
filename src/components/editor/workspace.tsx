@@ -5,7 +5,7 @@ import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { ListItem } from "@tiptap/extension-list";
 import { ArrowLeft, Check } from "lucide-react";
-import { request, message } from "@/lib/request";
+import { request, message, RequestError } from "@/lib/request";
 import { Button } from "@/components/ui/button";
 import { Toolbar } from "./toolbar";
 import { ShareDialog } from "@/components/sharing/share-dialog";
@@ -36,6 +36,7 @@ const extensions = [
 
 export function Workspace({ doc }: { doc: Draft }) {
   const [title, setTitle] = useState(doc.title);
+  const [blocked, setBlocked] = useState(false);
   const [status, setStatus] = useState("Saved"),
     [error, setError] = useState("");
   const pending = useRef({
@@ -50,6 +51,7 @@ export function Workspace({ doc }: { doc: Draft }) {
   function changed() {
     const state = pending.current;
     state.version++;
+    if (blocked) return;
     if (!state.busy) setStatus("Unsaved");
     setError("");
     clearTimeout(timer.current);
@@ -71,7 +73,8 @@ export function Workspace({ doc }: { doc: Draft }) {
 
   async function save() {
     const state = pending.current;
-    if (!editor || state.busy || state.version === state.saved) return;
+    if (blocked || !editor || state.busy || state.version === state.saved)
+      return;
     clearTimeout(timer.current);
     if (!state.title.trim()) {
       setStatus("Unsaved");
@@ -106,7 +109,17 @@ export function Workspace({ doc }: { doc: Draft }) {
     } catch (e) {
       clearTimeout(timer.current);
       setStatus("Save failed");
-      setError(message(e));
+      if (
+        e instanceof RequestError &&
+        [401, 403, 404, 409].includes(e.status)
+      ) {
+        setBlocked(true);
+        setError(
+          e.status === 409
+            ? "A newer version exists. Download your text before reloading."
+            : "Access lost. Download your text before leaving this page.",
+        );
+      } else setError(message(e));
     } finally {
       state.busy = false;
     }
@@ -174,18 +187,38 @@ export function Workspace({ doc }: { doc: Draft }) {
             )}
             {status}
           </span>
-          <Button
-            onClick={save}
-            disabled={!editor || status === "Saving…" || status === "Saved"}
-          >
-            {error ? "Retry" : "Save"}
-          </Button>
+          {!blocked && (
+            <Button
+              onClick={save}
+              disabled={!editor || status === "Saving…" || status === "Saved"}
+            >
+              {error ? "Retry" : "Save"}
+            </Button>
+          )}
           {doc.isOwner && <ShareDialog id={doc.id} title={title} />}
         </div>
         {editor && <Toolbar editor={editor} />}
         {error && (
           <p className="px-5 text-center" role="alert">
             {error}
+            {blocked && (
+              <button
+                className="ml-3 underline"
+                onClick={() => {
+                  const link = document.createElement("a");
+                  link.href = URL.createObjectURL(
+                    new Blob([editor?.getText() ?? ""], {
+                      type: "text/plain;charset=utf-8",
+                    }),
+                  );
+                  link.download = (title.trim() || "Draft") + ".txt";
+                  link.click();
+                  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+                }}
+              >
+                Download text
+              </button>
+            )}
           </p>
         )}
       </header>

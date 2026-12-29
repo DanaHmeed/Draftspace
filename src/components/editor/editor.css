@@ -48,18 +48,32 @@
 .save-state {
   font-size: 14px;
 }
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .return span {
     display: none;
   }
   .return {
-    width: 32px;
+    min-width: 44px;
+    justify-content: center;
   }
   .desk-head {
     gap: 5px;
   }
   .doc-title {
     font-size: 16px;
+    flex-basis: 100%;
+    order: 1;
+    border-left: none;
+    padding-inline: 6px;
+  }
+  .desk-head {
+    flex-wrap: wrap;
+  }
+  .save-state {
+    margin-left: auto;
+  }
+  .tiptap > * {
+    scroll-margin-top: 220px;
   }
   .save-state {
     font-size: 12px;

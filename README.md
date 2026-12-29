@@ -99,7 +99,17 @@ for Preview and Production.
 
 After building, run `npx playwright test -c e2e/playwright.config.ts` with
 Chrome installed and local reviewer credentials available. This opt-in test
-creates one document per test in the configured Supabase project.
+creates three sample documents in the configured Supabase project. The
+mobile recovery test uses simulated responses and writes no hosted data.
+
+For a read-only check of the deployed library, run
+`npx playwright test -c e2e/live.config.ts` with the reviewer credentials.
+This checks login, opening an existing owned document and logout, and reports
+whether the import button is visible.
+
+If a temporary save fails, use Retry. If another writer saved first or your
+access changed, download the unsaved text before leaving. This recovery file
+preserves plain text only. Reload the document to see the latest saved version.
 
 ### Project notes
 
