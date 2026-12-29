@@ -1,7 +1,14 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FileText, Plus, Search, LogOut, Files } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plus,
+  Search,
+  LogOut,
+  ArrowDown,
+  ArrowUp,
+} from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { message, request } from "@/lib/request";
@@ -46,58 +53,59 @@ export default function Dashboard() {
       setBusy(false);
     }
   }
+  const [oldest, sort] = useState(false);
   const rows = data?.documents.filter(
     (d) =>
       (d.owner_id !== data.userId) === shared &&
       d.title.toLowerCase().includes(query.trim().toLowerCase()),
   );
+
+  if (oldest) rows?.reverse();
   return (
-    <>
-      <header className="flex items-center justify-between border-b border-border bg-card px-5 py-4 sm:px-12">
+    <div className="library">
+      <header className="mast">
         <Brand />
-        <Button
-          variant="outline"
-          disabled={busy}
-          onClick={() => navigate(false)}
-        >
+        <button disabled={busy} onClick={() => navigate(false)}>
           <LogOut size={16} />
           Sign out
-        </Button>
+        </button>
       </header>
-      <main className="mx-auto max-w-5xl px-5 py-12 sm:py-20">
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <h1 className="text-3xl font-semibold tracking-tight">Documents</h1>
+      <main className="index">
+        <div className="index-head">
+          <h1 className="heading">Documents</h1>
           <Button disabled={busy || !data} onClick={() => navigate(true)}>
             <Plus size={18} />
             New document
           </Button>
         </div>
-        <div className="mt-10 mb-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex gap-6">
+        <div className="filters">
+          <div className="sections">
             {["My documents", "Shared with me"].map((name, i) => (
               <button
                 key={name}
                 aria-pressed={shared === !!i}
-                className="border-b-2 border-transparent py-3 text-sm font-medium text-muted-foreground aria-pressed:border-primary aria-pressed:text-primary"
                 onClick={() => {
                   select(!!i);
                   search("");
                 }}
               >
-                {name}
+                {name}{" "}
+                <span>
+                  {
+                    data?.documents.filter(
+                      (d) => (d.owner_id !== data.userId) === !!i,
+                    ).length
+                  }
+                </span>
               </button>
             ))}
           </div>
-          <label className="relative w-full sm:w-64">
-            <Search
-              size={17}
-              className="absolute top-4 left-4 text-muted-foreground"
-            />
+          <label>
+            <Search size={17} />
             <input
               type="search"
               aria-label="Search documents"
-              placeholder="Search documents"
-              className="field pl-11"
+              placeholder="Search titles"
               value={query}
               onChange={(e) => search(e.target.value)}
             />
@@ -108,55 +116,49 @@ export default function Dashboard() {
             {error} <button onClick={() => location.reload()}>Retry</button>
           </p>
         )}
-        <div className="divide-y divide-border rounded-lg border border-border bg-card">
-          {!data && !error && (
-            <p className="p-10" role="status">
-              Loading documents…
-            </p>
-          )}
-          {rows?.map((d) => (
-            <a
-              key={d.id}
-              href={"/documents/" + d.id}
-              className="flex items-center gap-4 p-5 hover:bg-background"
-            >
-              <FileText className="shrink-0 text-primary" />
-              <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:justify-between">
-                <span className="truncate font-medium">{d.title}</span>
-                <time
-                  className="shrink-0 text-sm text-muted-foreground"
-                  dateTime={d.updated_at}
-                >
-                  Edited{" "}
+        {!data && !error && <p role="status">Loading documents…</p>}
+        {rows && rows.length > 0 && (
+          <>
+            <div className="entry columns">
+              <span>Title</span>
+              <button onClick={() => sort(!oldest)} title="Reverse date order">
+                Last edited{" "}
+                {oldest ? <ArrowUp size={15} /> : <ArrowDown size={15} />}
+              </button>
+            </div>
+            {rows.map((d) => (
+              <a key={d.id} className="entry" href={"/documents/" + d.id}>
+                <span>{d.title}</span>
+                <time dateTime={d.updated_at}>
                   {new Date(d.updated_at).toLocaleString(undefined, {
                     dateStyle: "medium",
                     timeStyle: "short",
                   })}
                 </time>
-              </div>
-            </a>
-          ))}
-          {rows?.length === 0 && (
-            <div className="px-4 py-24 text-center">
-              <Files size={38} className="mx-auto mb-5 text-primary" />
-              <h2 className="text-xl font-semibold">
-                {query
-                  ? "No matching documents"
-                  : shared
-                    ? "Nothing shared yet"
-                    : "Start your first draft"}
-              </h2>
-              <p className="mt-2 text-muted-foreground">
-                {query
-                  ? "Try another title."
-                  : shared
-                    ? "Documents others share with you will appear here."
-                    : "Choose New document to open a blank page."}
-              </p>
-            </div>
-          )}
-        </div>
+                <ArrowUpRight size={18} />
+              </a>
+            ))}
+          </>
+        )}
+        {rows?.length === 0 && (
+          <section className="empty">
+            <h2>
+              {query
+                ? "No matching documents"
+                : shared
+                  ? "Nothing shared yet"
+                  : "Start your first draft"}
+            </h2>
+            <p>
+              {query
+                ? "Try another title."
+                : shared
+                  ? "Documents others share with you will appear here."
+                  : "Choose New document to open a blank page."}
+            </p>
+          </section>
+        )}
       </main>
-    </>
+    </div>
   );
 }
