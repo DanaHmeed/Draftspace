@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FileText, Plus, Search, LogOut, Files } from "lucide-react";
 import { Brand } from "@/components/brand";
@@ -15,6 +16,7 @@ type Library = {
   }[];
 };
 export default function Dashboard() {
+  const router = useRouter();
   const [data, setData] = useState<Library>(),
     [shared, select] = useState(false),
     [query, search] = useState(""),
@@ -34,7 +36,7 @@ export default function Dashboard() {
     try {
       if (create) {
         const doc = await request<{ id: string }>("/api/documents", "POST", {});
-        location.assign("/documents/" + doc.id);
+        router.push("/documents/" + doc.id);
       } else {
         await request("/api/auth/logout", "POST");
         location.replace("/login");
