@@ -17,7 +17,20 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 Sign in with a reviewer account, create a document and click its title to
 rename it. Format text with the toolbar and watch the save status. Changes
 save after 800 ms of inactivity. Save or Ctrl/Cmd+S saves immediately.
-Search titles in the dashboard. Sharing controls and TXT import are pending.
+Search titles in the dashboard. TXT import is pending.
+
+### Review sharing
+
+1. Sign in as the first reviewer and open a document you own.
+2. Choose Share, enter the second reviewer's email and select Grant access.
+3. Sign in as the second reviewer in a separate browser profile and select
+   Shared with me. Open the draft, edit its text and wait for Saved.
+4. Reload in the owner window to see the edit. Open Share and choose Revoke.
+   The former writer can no longer fetch or save the document. Revocation
+   cannot erase text already loaded in another browser.
+
+Sharing grants editing to an existing verified account. No email is sent.
+Edits appear on reload. Simultaneous live editing is outside this release.
 
 ### Run locally
 
@@ -51,8 +64,10 @@ node --env-file=.env scripts/setup.mjs migrate
 node --env-file=.env scripts/setup.mjs seed
 ```
 
-The migration also runs directly in the Supabase SQL editor. Use only one
-migration method. The seed script generates two email/password pairs in
+For an existing Phase 3 database, run the migration command with
+`--sharing-only`. Alternatively, run missing SQL files in filename order in
+the Supabase SQL editor. Use only one migration method.
+The seed script generates two email/password pairs in
 the ignored `.env.reviewers` file and checks sign-in and document access.
 Keep that file private. Do not include it in source archives. Ownership
 belongs to the creator of each document, independent of account labels.
@@ -79,7 +94,7 @@ for Preview and Production.
 
 After building, run `npx playwright test -c e2e/playwright.config.ts` with
 Chrome installed and local reviewer credentials available. This opt-in test
-creates one document in the configured Supabase project per run.
+creates one document per test in the configured Supabase project.
 
 ### Project notes
 

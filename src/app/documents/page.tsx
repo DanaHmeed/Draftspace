@@ -30,13 +30,21 @@ export default function Dashboard() {
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   useEffect(() => {
+    let current = true;
     request<Library>("/api/documents")
-      .then(setData)
+      .then((library) => {
+        if (current) {
+          setData(library);
+          setError("");
+        }
+      })
       .catch((e) => {
+        if (!current) return;
         if (message(e) === "Please sign in.") location.replace("/login");
         else setError(message(e));
       });
-  }, []);
+    return () => { current = false; };
+  }, [shared]);
   async function navigate(create: boolean) {
     setBusy(true);
     setError("");

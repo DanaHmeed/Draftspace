@@ -66,7 +66,10 @@ Reject self-sharing and expose no public account directory.
 
 Phase 3 supports paragraphs, headings, hard breaks, bold, italic, underline
 and single-level lists. Configure the editor to produce only those nodes.
-Sharing endpoints are scheduled for Phase 5. Document deletion is outside
+The sharing routes verify ownership before calling database functions.
+Only the owner can resolve a verified account by exact email or list existing
+writer emails. Revocation uses a row-policy-protected delete scoped to both IDs.
+Document deletion is outside
 the required creation, rename, edit and reopen flow.
 
 Use strict Zod inputs and a consistent error object with code and message.

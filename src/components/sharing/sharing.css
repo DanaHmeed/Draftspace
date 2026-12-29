@@ -1,0 +1,105 @@
+.desk-head .share-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+}
+.share-trigger:hover {
+  color: var(--ochre);
+}
+.share-dialog {
+  margin: auto;
+  width: min(480px, 94vw);
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(18px, 4vw, 32px);
+  border-top: 5px solid var(--seal);
+  font-size: 15px;
+}
+.share-dialog::backdrop {
+  background: #102d29aa;
+}
+.share-heading,
+.writer,
+.share-dialog form div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.share-heading h2 {
+  font: 560 26px var(--font-display);
+}
+.share-dialog button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.share-dialog button:focus-visible {
+  outline-color: var(--primary);
+}
+.share-heading button {
+  display: grid;
+  place-items: center;
+}
+.share-name,
+.writer span {
+  overflow-wrap: anywhere;
+}
+.share-name {
+  font-weight: 600;
+  margin: 6px 0 12px;
+}
+.share-dialog form {
+  margin-top: 24px;
+}
+.share-dialog form div {
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.share-dialog input {
+  flex: 1;
+  min-width: min(100%, 180px);
+}
+.share-dialog form button {
+  background: var(--primary);
+  color: white;
+  height: 48px;
+}
+.share-dialog form button:disabled {
+  background: var(--muted-foreground);
+  color: white;
+}
+.share-dialog [role="status"] {
+  min-height: 30px;
+  color: var(--success);
+  padding-top: 6px;
+}
+.share-dialog h3 {
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  padding-block: 10px;
+  margin-bottom: 8px;
+}
+.writer button {
+  color: var(--destructive);
+  text-decoration: underline;
+}
+@media (max-width: 620px) {
+  .share-trigger span {
+    display: none;
+  }
+  .desk-head .share-trigger {
+    width: 44px;
+    padding: 0;
+  }
+  .share-dialog form button {
+    width: 100%;
+  }
+}

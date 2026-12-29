@@ -17,9 +17,12 @@ async function migrate() {
   const db = new pg.Client({ connectionString: DATABASE_URL, ssl: true, connectionTimeoutMillis: 10000 });
   try {
     await db.connect();
-    const sql = await readFile(new URL("../supabase/migrations/202612290001_documents.sql", import.meta.url), "utf8");
-    await db.query(sql);
-    console.log("Documents migration committed.");
+    const files = ["202612290001_documents.sql", "202612290002_sharing.sql"];
+    for (const file of process.argv[3] === "--sharing-only" ? files.slice(1) : files) {
+      const sql = await readFile(new URL("../supabase/migrations/" + file, import.meta.url), "utf8");
+      await db.query(sql);
+      console.log("Migration committed", file);
+    }
   } finally {
     await db.end();
   }
