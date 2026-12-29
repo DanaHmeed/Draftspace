@@ -14,8 +14,8 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 
 ## Development status
 
-The foundation includes a runnable preview. Editing, authentication and
-sharing are planned for later phases.
+The preview includes backend routes for authentication and documents.
+The login screen, dashboard, editor and sharing dialog are still pending.
 
 ### Run locally
 
@@ -31,9 +31,44 @@ credentials. To configure Supabase, copy `.env.example` to `.env.local`,
 fill in the project URL and publishable key, and restart the server. Never
 put a secret key in a public variable.
 
+### Database and reviewer setup
+
+For a fresh Supabase project, add the two public settings from `.env.example`
+to an ignored local `.env` file. The setup script reads this file explicitly.
+Use the same project for all settings. Add two setup-only variables locally
+and remove them after provisioning. Never prefix them with NEXT_PUBLIC_.
+
+- `DATABASE_URL` is the Session pooler URI with the password URL-encoded.
+  Use port 5432 and omit query options.
+- `SUPABASE_SECRET_KEY` is the server-only sb_secret_ key.
+
+Run the migration once against an empty project, then create the accounts.
+
+```sh
+node --env-file=.env scripts/setup.mjs migrate
+node --env-file=.env scripts/setup.mjs seed
+```
+
+The migration also runs directly in the Supabase SQL editor. Use only one
+migration method. The seed script generates two email/password pairs in
+the ignored `.env.reviewers` file and checks sign-in and document access.
+Keep that file private. Do not include it in source archives. Ownership
+belongs to the creator of each document, independent of account labels.
+
+### API
+
+Send JSON from the same origin and retain session cookies. POST email and
+password to `/api/auth/login` and POST to `/api/auth/logout` to sign out.
+GET `/api/documents` lists accessible metadata. POST an empty object to
+create a draft. GET `/api/documents/:id` retrieves content. PATCH the same
+URL with the current revision and a title or content. A stale save returns
+409. Keep local edits and reload only after the user confirms.
+
 ### Checks and deployment
 
-Run `npm run lint`, `npm run typecheck` and `npm run build`.
+Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`.
+Vitest uses embedded PostgreSQL and a local HTTP test server. No cloud
+credentials are required for tests.
 Use `npm start` to serve the production build.
 
 For Vercel, use the repository root with the Next.js preset and Node 22.
