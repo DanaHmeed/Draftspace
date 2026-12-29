@@ -64,6 +64,11 @@ Reject self-sharing and expose no public account directory.
 | POST /api/documents/:id/shares | Grant access by email, treating a repeat grant as success |
 | DELETE /api/documents/:id/shares/:userId | Remove the recipient’s access |
 
+Phase 3 supports paragraphs, headings, hard breaks, bold, italic, underline
+and single-level lists. Configure the editor to produce only those nodes.
+Sharing endpoints are scheduled for Phase 5. Document deletion is outside
+the required creation, rename, edit and reopen flow.
+
 Use strict Zod inputs and a consistent error object with code and message.
 Return 400 for invalid data, 401 for missing sessions, 404 for inaccessible
 or missing documents, 403 for owner-only actions by a writer and 409 for stale
