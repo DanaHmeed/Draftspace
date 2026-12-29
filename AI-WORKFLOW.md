@@ -51,3 +51,12 @@ The fix compares the origin with the request host and protocol. A regression
 test also checks rejection of a different origin. The local production build
 then passed the Chrome flow against hosted Supabase, including formatting
 after reload and a narrow viewport overflow check.
+
+## Phase 5 · Sharing
+
+Codex implemented owner checks in the routes and database, then exercised
+them in embedded PostgreSQL and two separate Chrome sessions against hosted
+Supabase. The initial browser test reloaded the writer’s dashboard, hiding
+a stale list. We removed that reload and changed the dashboard to fetch
+fresh metadata on view changes. The test also sends direct requests to
+verify that hiding owner controls is only a UI convenience.

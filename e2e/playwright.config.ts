@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
-  testMatch: "workspace.pw.ts",
+  testMatch: "*.pw.ts",
   timeout: 60000,
   expect: { timeout: 12000 },
   use: {
