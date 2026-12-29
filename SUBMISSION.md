@@ -20,7 +20,9 @@ are shared among reviewers.
 
 | Item | Where to find it |
 | --- | --- |
-| Application and setup | [README](README.md), src/, scripts/, package manifests and configuration |
+| Application and setup | Draftspace-source.zip contains [README](README.md), src/, scripts/, package manifests and configuration |
+| Live product | [Draftspace on Vercel](https://draftspace-three.vercel.app) and LIVE-URL.txt |
+| Sample import | Field-notes.txt |
 | Database | supabase/migrations/ with document and sharing migrations |
 | Tests | tests/ for Vitest and e2e/ for Playwright |
 | Engineering decisions | [Architecture](ARCHITECTURE.md) and [AI workflow](AI-WORKFLOW.md) |
@@ -29,13 +31,16 @@ are shared among reviewers.
 
 The recording combines captioned Chrome captures and synthetic narration.
 The video and reviewer credentials are distributed outside the public repository.
+Reviewers receive credentials privately. The ZIP contains the source and all
+documentation. The review folder also includes standalone copies of the notes.
 
 ## Verification and limits
 
 The production build, lint, TypeScript checks, 18 Vitest tests and four local
 Chrome workflows passed. The local workflows exercised import, editing,
-sharing and recovery. Live checks covered sign-in, the import control, opening
-an owned draft and logout. The mobile recovery check simulated network errors.
+sharing and recovery. Live checks covered both accounts, the import control,
+opening an owned draft, the shared library and logout. The mobile recovery
+check simulated network errors.
 
 Writers see each other's changes after reload. Sharing requires an existing
 verified account and sends no email. Import supports plain text only, up to

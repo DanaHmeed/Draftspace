@@ -20,7 +20,9 @@ diff and the relevant acceptance criteria before integrating each branch.
 - [x] 7 · Quality (20 min) · Verified 18 Vitest tests, four local Chrome flows, lint, types and production build. Verified deployed sign-in, owner document access and logout.
   - [x] Release check · Verified import control on production and mobile recovery with simulated requests.
 - [x] 8 · Documentation and video · Prepared setup, architecture, AI notes, submission inventory, transcript and local MP4. Add the video URL after Drive upload in Phase 9.
-- [ ] 9 · Submission (20 min) · Verify deployment, demo access and video. Package source without secrets, notes, URLs and any needed screenshots in one Drive folder. Check reviewer access.
+- [ ] 9 · Submission
+  - [x] Verify deployment, both demo accounts and local video.
+  - [ ] Upload the release materials to Drive, add the video URL and verify reviewer access.
 
 If time runs short, stop at the limit. Report working and incomplete flows
 and what another 2–4 hours would enable. Keep optional work behind core tests

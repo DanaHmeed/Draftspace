@@ -106,8 +106,8 @@ mobile recovery test uses simulated responses and writes no hosted data.
 
 For a read-only check of the deployed library, run
 `npx playwright test -c e2e/live.config.ts` with the reviewer credentials.
-This checks login, opening an existing owned document and logout, and reports
-whether the import button is visible.
+This checks both accounts, opening an existing owned document, the import
+control, switching to the shared library and signing out.
 
 If a temporary save fails, use Retry. If another writer saved first or your
 access changed, download the unsaved text before leaving. This recovery file
