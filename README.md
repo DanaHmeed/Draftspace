@@ -14,8 +14,10 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 
 ## Development status
 
-The preview includes backend routes for authentication and documents.
-The login screen, dashboard, editor and sharing dialog are still pending.
+Sign in with a reviewer account, create a document and click its title to
+rename it. Format text with the toolbar and watch the save status. Changes
+save after 800 ms of inactivity. Save or Ctrl/Cmd+S saves immediately.
+Search titles in the dashboard. Sharing controls and TXT import are pending.
 
 ### Run locally
 
@@ -26,9 +28,9 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The preview works without
-credentials. To configure Supabase, copy `.env.example` to `.env.local`,
-fill in the project URL and publishable key, and restart the server. Never
+Open [localhost:3000](http://localhost:3000). Configure Supabase first.
+Copy `.env.example` to `.env`, fill in the project URL and publishable key,
+and restart the server. Never
 put a secret key in a public variable.
 
 ### Database and reviewer setup
@@ -72,9 +74,12 @@ credentials are required for tests.
 Use `npm start` to serve the production build.
 
 For Vercel, use the repository root with the Next.js preset and Node 22.
-Set the two variables from `.env.example` for Preview and Production before
-building features that use Supabase. The static preview alone does not
-verify database connectivity.
+Set only NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+for Preview and Production.
+
+After building, run `npx playwright test -c e2e/playwright.config.ts` with
+Chrome installed and local reviewer credentials available. This opt-in test
+creates one document in the configured Supabase project per run.
 
 ### Project notes
 

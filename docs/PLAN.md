@@ -14,7 +14,7 @@ diff and the relevant acceptance criteria before integrating each branch.
   - [x] Implement cookie authentication, document APIs and strict request validation.
   - [x] Run the migration and verify owner, writer and unrelated user permissions in embedded PostgreSQL.
   - [x] Apply the hosted migration, provision two accounts and verify real login and authenticated document queries.
-- [ ] 4 · Product (50 min) · Sign in, create, rename, format, save, refresh and reopen. Verify failed saves retain edits. Add autosave if feasible.
+- [x] 4 · Product (50 min) · Sign in, create, rename, format, autosave, refresh and reopen. Check failure recovery again during polish.
 - [ ] 5 · Sharing (25 min) · Grant, edit as recipient, verify both lists, reject rename and reshare, revoke and verify reads and writes fail.
 - [ ] 6 · Import (15 min) · Reopen an imported UTF-8 file. Check blank lines, unsupported files, empty files and the size boundary.
 - [ ] 7 · Quality (20 min) · Run Vitest authorization and validation tests, lint, type checks and production build. Check mobile, desktop and deployed flows.

@@ -41,3 +41,13 @@ pooler URL and loaded the Supabase root certificate for the migration process.
 The migration committed and both reviewer accounts passed password sign-in
 and an authenticated zero-row documents query. The full permission matrix
 was tested locally.
+
+## Phase 4 · Workspace
+
+Codex implemented the Tiptap editor and an end-to-end Playwright test.
+Chrome exposed a problem the route fixtures missed. Next reconstructed an
+internal address that differed from the browser's origin and rejected login.
+The fix compares the origin with the request host and protocol. A regression
+test also checks rejection of a different origin. The local production build
+then passed the Chrome flow against hosted Supabase, including formatting
+after reload and a narrow viewport overflow check.
