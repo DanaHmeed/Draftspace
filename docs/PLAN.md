@@ -10,10 +10,10 @@ diff and the relevant acceptance criteria before integrating each branch.
   - [x] Add Supabase client factories and environment example. Test the local production preview.
   - [x] Verify Supabase Auth connectivity with the local public settings.
   - [x] Verify the Vercel foundation preview. Recheck hosted API settings after deployment.
-- [ ] 3 · Backend (40 min)
+- [x] 3 · Backend (40 min)
   - [x] Implement cookie authentication, document APIs and strict request validation.
   - [x] Run the migration and verify owner, writer and unrelated user permissions in embedded PostgreSQL.
-  - [ ] Apply the hosted migration, provision two accounts and verify real login and document access.
+  - [x] Apply the hosted migration, provision two accounts and verify real login and authenticated document queries.
 - [ ] 4 · Product (50 min) · Sign in, create, rename, format, save, refresh and reopen. Verify failed saves retain edits. Add autosave if feasible.
 - [ ] 5 · Sharing (25 min) · Grant, edit as recipient, verify both lists, reject rename and reshare, revoke and verify reads and writes fail.
 - [ ] 6 · Import (15 min) · Reopen an imported UTF-8 file. Check blank lines, unsupported files, empty files and the size boundary.

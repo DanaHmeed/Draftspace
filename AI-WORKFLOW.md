@@ -36,5 +36,8 @@ running locally, so the database tests use PGlite with simulated auth roles
 and auth.uid(). This runs the SQL policies and triggers directly. A separate
 local HTTP test exercises the Supabase client and session cookie handling
 against simulated responses. The built server also rejected anonymous document
-requests and malformed login bodies. Hosted account and database verification
-remain pending.
+requests and malformed login bodies. For hosted setup, Codex corrected the
+pooler URL and loaded the Supabase root certificate for the migration process.
+The migration committed and both reviewer accounts passed password sign-in
+and an authenticated zero-row documents query. The full permission matrix
+was tested locally.
