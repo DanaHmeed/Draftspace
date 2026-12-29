@@ -1,3 +1,70 @@
+.desk {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.desk-head,
+.return,
+.save-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk-head {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 3vw;
+  gap: 20px;
+}
+.desk-head button {
+  color: var(--ink);
+  background: var(--ochre);
+}
+.desk-head button:disabled {
+  opacity: 1;
+  background: transparent;
+  border: 1px solid #9cb0a8;
+  color: var(--paper);
+}
+.desk-head :focus-visible {
+  outline-color: var(--ochre);
+}
+.return {
+  min-height: 44px;
+  font-size: 14px;
+}
+.return:hover {
+  color: var(--ochre);
+}
+.doc-title {
+  font: 520 20px var(--font-display);
+  min-width: 0;
+  flex: 1;
+  padding: 6px 10px;
+  border-left: 1px solid #658178;
+}
+.doc-title:hover:not(:read-only) {
+  background: #ffffff12;
+}
+.save-state {
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  .return span {
+    display: none;
+  }
+  .return {
+    width: 32px;
+  }
+  .desk-head {
+    gap: 5px;
+  }
+  .doc-title {
+    font-size: 16px;
+  }
+  .save-state {
+    font-size: 12px;
+  }
+}
 .tools {
   display: flex;
   align-items: center;
@@ -14,12 +81,10 @@
   height: 44px;
   border-radius: var(--radius);
 }
-.tools button:hover {
-  background: var(--background);
-}
+
 .tools button[aria-pressed="true"] {
   color: var(--primary);
-  background: var(--art);
+  background: var(--ochre);
 }
 .tools button:disabled {
   opacity: 0.35;
@@ -33,15 +98,31 @@
   margin-inline: 0.5rem;
 }
 .paper {
-  max-width: 760px;
-  margin: clamp(0px, 3vw, 36px) auto;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: 0 3px 10px #00000006;
+  max-width: 800px;
+  margin: auto;
+}
+.tools select {
+  border-inline: 1px solid var(--border);
+}
+.tools button:hover:not([aria-pressed="true"]) {
+  background: #e8e6da;
+}
+.tools button:focus-visible {
+  outline-offset: -3px;
+}
+.paper .tiptap {
+  font: 400 19px/1.7 var(--font-display);
+  caret-color: var(--seal);
+}
+.tiptap li::marker {
+  color: var(--destructive);
+}
+.tiptap > * {
+  scroll-margin-top: 150px;
 }
 .paper .tiptap {
   min-height: max(75vh, 800px);
-  padding: clamp(24px, 7vw, 84px);
+  padding: clamp(22px, 5vw, 60px);
   line-height: 1.65;
   overflow-wrap: anywhere;
   outline: none;

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ArrowRight, MousePointer2, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { message, request } from "@/lib/request";
@@ -10,11 +10,11 @@ export default function Login() {
     [error, setError] = useState(""),
     [visible, show] = useState(false);
   return (
-    <main className="grid min-h-dvh bg-card lg:grid-cols-2">
-      <section className="flex flex-col p-7 sm:p-12">
+    <main className="login">
+      <section className="signin">
         <Brand />
         <form
-          className="mx-auto my-auto w-full max-w-sm py-14"
+          className="credentials"
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
@@ -32,11 +32,9 @@ export default function Login() {
             }
           }}
         >
-          <h1 className="text-4xl font-semibold tracking-tight">
-            Welcome back
-          </h1>
+          <h1 className="heading">Welcome back</h1>
           <p className="mt-3 mb-10 text-muted-foreground">
-            Sign in to your Draftspace workspace.
+            Sign in to continue writing.
           </p>
           <label htmlFor="email">Email address</label>
           <input
@@ -69,32 +67,67 @@ export default function Login() {
             </button>
           </div>
           {error && <p role="alert">{error}</p>}
-          <Button className="mt-7 h-12 w-full" disabled={busy}>
+          <Button className="mt-7 h-12 w-full justify-between" disabled={busy}>
             {busy ? "Signing in…" : "Sign in"}
             <ArrowRight size={18} />
           </Button>
         </form>
       </section>
-      <aside aria-hidden className="art hidden lg:grid">
-        <div className="sheet">
-          <div className="mb-8 flex gap-2">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="font-serif text-5xl leading-tight">
-            The next
-            <br />
-            <span className="relative bg-accent">
-              chapter.
-              <MousePointer2 className="absolute -right-5 -bottom-5 size-9 fill-primary text-card" />
-              <span className="absolute -right-16 -bottom-10 rounded-lg bg-primary px-3 py-1 font-sans text-sm text-card">
-                Maya
-              </span>
-            </span>
-          </div>
-          <div className="lines" />
-        </div>
+      <aside aria-hidden="true" className="print">
+        <svg viewBox="0 0 560 530" fill="var(--ink)">
+          <defs>
+            <filter id="grain">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency=".61"
+                numOctaves="3"
+                stitchTiles="stitch"
+              />
+            </filter>
+          </defs>
+          <circle cx="351" cy="181" r="158" fill="var(--seal)" />
+          <path d="M59 440h423l78 39H121z" />
+          <path d="M92 237h369l26 186H64z" />
+          <path fill="var(--paper)" d="M160 59q125 9 258-23l-19 217H176z" />
+          <path fill="#e5dbbd" d="M160 59l16 194h223l2-25H190z" />
+          <g transform="rotate(-5 270 120)">
+            <path d="M201 100h103v8H201zm0 27h169v4H201zm0 13h153v4H201zm0 13h168v4H201zm0 13h127v4H201z" />
+            <path d="M332 161h3v15h-3z" fill="var(--seal)" />
+          </g>
+          <path d="M49 217h458v12H49zM37 201h27v45H37zm457 0h26v45h-26zM87 205h382v13H87zm-7-13L28 143l6-6 55 45h43v12z" />
+          <path d="M16 133l41 7-18 16-31-11z" />
+          <path d="M92 220h371l-22 77H112z" fill="var(--ink)" />
+          <path d="M136 225h283v9H136zm132-21h19v34h-19z" fill="var(--paper)" />
+          <path d="M83 247h61q127 78 266 0h60l21 179H61z" fill="#317260" />
+          <path d="M61 419h430v27H61zM112 312h330l19 96H93z" />
+          <path d="M83 247l-22 172h23l19-172z" fill="#57907a" />
+          <path d="M470 247l21 172h-23l-17-172z" fill="#19483e" />
+          <path fill="var(--paper)" d="M250 291h54v7h-54z" />
+          {[10, 9, 10].map((n, row) => (
+            <g key={row}>
+              {Array.from({ length: n }, (_, i) => (
+                <rect
+                  key={i}
+                  x={277 + (i - n / 2) * 31 + 4}
+                  y={321 + row * 21}
+                  width="23"
+                  height="14"
+                  rx="4"
+                  fill={row === 2 && i === 9 ? "var(--seal)" : "var(--paper)"}
+                />
+              ))}
+            </g>
+          ))}
+          <rect
+            x="173"
+            y="386"
+            width="208"
+            height="13"
+            rx="3"
+            fill="var(--paper)"
+          />
+        </svg>
+        <div className="grain" />
       </aside>
     </main>
   );

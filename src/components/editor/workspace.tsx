@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { ListItem } from "@tiptap/extension-list";
-import { ArrowLeft, Check, CloudUpload } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { request, message } from "@/lib/request";
 import { Button } from "@/components/ui/button";
 import { Toolbar } from "./toolbar";
@@ -132,8 +132,8 @@ export function Workspace({ doc }: { doc: Draft }) {
         }
       }}
     >
-      <header className="sticky top-0 z-10 border-b border-border bg-card">
-        <div className="flex items-center gap-2 px-3 py-3 sm:gap-4 sm:px-8">
+      <header className="desk sticky top-0 z-10">
+        <div className="desk-head">
           <Link
             onNavigate={(event) => {
               const { version, saved } = pending.current;
@@ -145,12 +145,13 @@ export function Workspace({ doc }: { doc: Draft }) {
             }}
             href="/documents"
             aria-label="Back to documents"
-            className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-background"
+            className="return"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={18} />
+            <span>Documents</span>
           </Link>
           <input
-            className="min-w-0 flex-1 rounded-lg border border-transparent p-2 font-medium hover:border-border"
+            className="doc-title"
             aria-label="Document title"
             readOnly={!doc.isOwner}
             value={title}
@@ -162,12 +163,9 @@ export function Workspace({ doc }: { doc: Draft }) {
             }}
           />
           {!doc.isOwner && <span className="text-xs">Shared</span>}
-          <span
-            role="status"
-            className="flex items-center gap-1 text-xs text-muted-foreground sm:text-sm"
-          >
+          <span role="status" className="save-state">
             {status === "Saved" && (
-              <Check className="hidden text-success sm:block" size={16} />
+              <Check className="hidden sm:block" size={16} />
             )}
             {status}
           </span>
@@ -175,7 +173,6 @@ export function Workspace({ doc }: { doc: Draft }) {
             onClick={save}
             disabled={!editor || status === "Saving…" || status === "Saved"}
           >
-            <CloudUpload className="hidden sm:block" size={16} />
             {error ? "Retry" : "Save"}
           </Button>
         </div>
