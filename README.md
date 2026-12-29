@@ -1,7 +1,6 @@
 # Draftspace
 
-Draftspace is a shared writing workspace for the Ajaia assessment. An owner can
-start a draft, format it and invite another writer to edit it. Both writers
+Draftspace is a shared writing workspace for the Ajaia assessment. An owner can start a draft, format it and invite another writer to edit it. Both writers
 can reopen the saved document from their own dashboards.
 
 ## First release
@@ -15,4 +14,9 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 
 ## Development status
 
-Planning is underway. There is no runnable application yet.
+Planning is complete. There is no runnable application yet.
+
+- [Architecture and permissions](ARCHITECTURE.md)
+- [Workspace design](docs/DESIGN.md)
+- [Delivery checklist](docs/PLAN.md)
+- [AI workflow log](AI-WORKFLOW.md)
