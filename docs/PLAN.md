@@ -5,7 +5,11 @@ Use one branch per phase with small commits grouped by purpose. Check the
 diff and the relevant acceptance criteria before integrating each branch.
 
 - [x] 1 · Planning (12 min) · Define scope, schema, access, UI and AI log.
-- [ ] 2 · Foundation (30 min) · Scaffold Next.js, TypeScript, ESLint, Tailwind and shadcn/ui. Configure Supabase and environment examples. Verify a Vercel preview.
+- [ ] 2 · Foundation (30 min)
+  - [x] Configure Next.js, TypeScript, ESLint, Tailwind and shadcn/ui.
+  - [x] Add Supabase client factories and environment example. Test the local production preview.
+  - [ ] Provision Supabase, configure real values and verify connectivity.
+  - [ ] Deploy and check a Vercel preview.
 - [ ] 3 · Backend (40 min) · Apply migrations and RLS, set up two reviewer accounts, validate API requests and test owner and unrelated user access.
 - [ ] 4 · Product (50 min) · Sign in, create, rename, format, save, refresh and reopen. Verify failed saves retain edits. Add autosave if feasible.
 - [ ] 5 · Sharing (25 min) · Grant, edit as recipient, verify both lists, reject rename and reshare, revoke and verify reads and writes fail.

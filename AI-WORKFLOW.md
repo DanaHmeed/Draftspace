@@ -15,3 +15,16 @@ Reviewing the access matrix exposed a gap in relying on row policies alone.
 The design adds a separate check for title changes. Verify this later with
 a direct database update as a shared writer and a request through the API.
 No runtime behavior has been tested in this phase.
+
+## Phase 2 · Foundation
+
+Codex scaffolded the Next.js files in the existing repository and adapted
+the button and typography to use shared theme tokens. The earlier directory
+sketch included empty feature folders. We deferred those until they hold
+working code. Supabase configuration is checked when a client is created
+so the preview can render before a project exists.
+
+Local checks included ESLint, TypeScript, production build, an HTTP request
+for the page and its CSS, and synthetic configuration values covering missing
+settings, a secret key prefix and a publishable key prefix. These checks
+do not exercise real sessions or a hosted database.
