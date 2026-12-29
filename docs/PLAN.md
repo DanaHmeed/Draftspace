@@ -17,7 +17,8 @@ diff and the relevant acceptance criteria before integrating each branch.
 - [x] 4 · Product (50 min) · Sign in, create, rename, format, autosave, refresh and reopen. Check failure recovery again during polish.
 - [x] 5 · Sharing (25 min) · Grant, edit as recipient, verify both lists, reject rename and reshare, revoke and verify reads and writes fail.
 - [x] 6 · Import (15 min) · Reopen an imported UTF-8 file. Check blank lines, unsupported files, empty files and the size boundary.
-- [ ] 7 · Quality (20 min) · Run Vitest authorization and validation tests, lint, type checks and production build. Check mobile, desktop and deployed flows.
+- [x] 7 · Quality (20 min) · Verified 18 Vitest tests, four local Chrome flows, lint, types and production build. Verified deployed sign-in, owner document access and logout.
+  - [ ] Release check · Recheck import and recovery after the import and QA branches reach production.
 - [ ] 8 · Documentation (20 min) · Verify README setup, update architecture and AI notes, list contents and limitations in SUBMISSION.md. Record a 3–5 minute walkthrough and save its URL in a text file.
 - [ ] 9 · Submission (20 min) · Verify deployment, demo access and video. Package source without secrets, notes, URLs and any needed screenshots in one Drive folder. Check reviewer access.
 

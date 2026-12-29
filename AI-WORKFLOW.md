@@ -69,3 +69,12 @@ cover encoding, line endings, literal markup and size boundaries. The first
 Chrome assertion matched both the application error and the Next.js route
 announcer. Scoping it to the dashboard verified that the empty file caused
 no creation request. The test then imported, edited and reopened a valid draft.
+
+## Phase 7 · Quality
+
+Codex separated transient failures from conflicts and lost access. Retrying a
+stale revision would keep failing, so the editor offers a plain-text download.
+A mobile Chrome test simulated a dropped request, successful retry and conflict,
+then compared the downloaded file with the unsaved draft. A separate live
+check verified login, document access and logout. Production still lacked the
+import control at the time of that check.
