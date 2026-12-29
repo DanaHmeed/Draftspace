@@ -17,7 +17,12 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 Sign in with a reviewer account, create a document and click its title to
 rename it. Format text with the toolbar and watch the save status. Changes
 save after 800 ms of inactivity. Save or Ctrl/Cmd+S saves immediately.
-Search titles in the dashboard. TXT import is pending.
+Search titles in the dashboard or choose **Import .txt** to create a new
+editable document. Choose one UTF-8 plain text file up to 256 KiB and
+10,000 lines. The filename becomes the title, without its extension.
+Blank lines are preserved and markup stays literal. The browser reads the
+file locally and saves the document content without storing an attachment.
+Empty, binary and incorrectly encoded files are rejected.
 
 ### Review sharing
 

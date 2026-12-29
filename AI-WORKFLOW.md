@@ -60,3 +60,12 @@ Supabase. The initial browser test reloaded the writer’s dashboard, hiding
 a stale list. We removed that reload and changed the dashboard to fetch
 fresh metadata on view changes. The test also sends direct requests to
 verify that hiding owner controls is only a UI convenience.
+
+## Phase 6 · Text import
+
+Codex implemented browser-side conversion and reused document creation.
+The import limits account for both raw bytes and paragraph count. Unit tests
+cover encoding, line endings, literal markup and size boundaries. The first
+Chrome assertion matched both the application error and the Next.js route
+announcer. Scoping it to the dashboard verified that the empty file caused
+no creation request. The test then imported, edited and reopened a valid draft.
