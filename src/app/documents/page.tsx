@@ -1,8 +1,10 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { importText } from "@/features/documents/import-text";
 import {
   ArrowUpRight,
+  Upload,
   Plus,
   Search,
   LogOut,
@@ -24,6 +26,9 @@ type Library = {
 };
 export default function Dashboard() {
   const router = useRouter();
+  const picker = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
+  const [importError, setImportError] = useState("");
   const [data, setData] = useState<Library>(),
     [shared, select] = useState(false),
     [query, search] = useState(""),
@@ -43,21 +48,33 @@ export default function Dashboard() {
         if (message(e) === "Please sign in.") location.replace("/login");
         else setError(message(e));
       });
-    return () => { current = false; };
+    return () => {
+      current = false;
+    };
   }, [shared]);
-  async function navigate(create: boolean) {
+  async function navigate(action: "create" | "logout" | File) {
+    const importingFile = typeof action !== "string";
+    setImporting(importingFile);
+    setImportError("");
     setBusy(true);
     setError("");
     try {
-      if (create) {
-        const doc = await request<{ id: string }>("/api/documents", "POST", {});
+      if (action !== "logout") {
+        const draft = importingFile ? await importText(action) : {};
+        const doc = await request<{ id: string }>(
+          "/api/documents",
+          "POST",
+          draft,
+        );
         router.push("/documents/" + doc.id);
       } else {
         await request("/api/auth/logout", "POST");
         location.replace("/login");
       }
     } catch (e) {
-      setError(message(e));
+      if (importingFile) setImportError(message(e));
+      else setError(message(e));
+      setImporting(false);
       setBusy(false);
     }
   }
@@ -73,7 +90,7 @@ export default function Dashboard() {
     <div className="library">
       <header className="mast">
         <Brand />
-        <button disabled={busy} onClick={() => navigate(false)}>
+        <button disabled={busy} onClick={() => navigate("logout")}>
           <LogOut size={16} />
           Sign out
         </button>
@@ -81,11 +98,41 @@ export default function Dashboard() {
       <main className="index">
         <div className="index-head">
           <h1 className="heading">Documents</h1>
-          <Button disabled={busy || !data} onClick={() => navigate(true)}>
-            <Plus size={18} />
-            New document
-          </Button>
+          <div className="flex max-w-[330px] flex-wrap items-center gap-2 sm:justify-end">
+            <input
+              ref={picker}
+              type="file"
+              accept=".txt"
+              hidden
+              aria-label="Text file"
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = "";
+                if (file) void navigate(file);
+              }}
+            />
+            <Button
+              variant="outline"
+              disabled={busy || !data}
+              onClick={() => picker.current?.click()}
+              aria-describedby="import-limits"
+            >
+              <Upload size={16} />
+              {importing ? "Importing…" : "Import .txt"}
+            </Button>
+            <Button disabled={busy || !data} onClick={() => navigate("create")}>
+              <Plus size={18} />
+              New document
+            </Button>
+            <p
+              id="import-limits"
+              className="basis-full text-xs text-muted-foreground sm:text-right"
+            >
+              UTF-8 text · 256 KiB max · Up to 10,000 lines
+            </p>
+          </div>
         </div>
+        {importError && <p role="alert">{importError}</p>}
         <div className="filters">
           <div className="sections">
             {["My documents", "Shared with me"].map((name, i) => (
