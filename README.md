@@ -14,7 +14,34 @@ Live coediting, comments, version history and PDF or DOCX export are out of scop
 
 ## Development status
 
-Planning is complete. There is no runnable application yet.
+The foundation includes a runnable preview. Editing, authentication and
+sharing are planned for later phases.
+
+### Run locally
+
+Use Node.js 22 and npm. From the repository root run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). The preview works without
+credentials. To configure Supabase, copy `.env.example` to `.env.local`,
+fill in the project URL and publishable key, and restart the server. Never
+put a secret key in a public variable.
+
+### Checks and deployment
+
+Run `npm run lint`, `npm run typecheck` and `npm run build`.
+Use `npm start` to serve the production build.
+
+For Vercel, use the repository root with the Next.js preset and Node 22.
+Set the two variables from `.env.example` for Preview and Production before
+building features that use Supabase. The static preview alone does not
+verify database connectivity.
+
+### Project notes
 
 - [Architecture and permissions](ARCHITECTURE.md)
 - [Workspace design](docs/DESIGN.md)
